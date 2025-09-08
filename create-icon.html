@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create PrimeTask Icon</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        canvas { border: 1px solid #ccc; margin: 10px; }
+        .icon-preview { display: inline-block; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1>PrimeTask Icon Generator</h1>
+    <p>This will create a 256x256 icon for PrimeTask</p>
+    
+    <canvas id="iconCanvas" width="256" height="256"></canvas>
+    <br>
+    <button onclick="downloadIcon()">Download as PNG</button>
+    
+    <script>
+        const canvas = document.getElementById('iconCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Create PrimeTask icon
+        function createIcon() {
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, 256, 256);
+            gradient.addColorStop(0, '#4f46e5');
+            gradient.addColorStop(1, '#06b6d4');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 256, 256);
+            
+            // Add rounded corners
+            ctx.globalCompositeOperation = 'destination-in';
+            ctx.beginPath();
+            ctx.roundRect(0, 0, 256, 256, 32);
+            ctx.fill();
+            
+            ctx.globalCompositeOperation = 'source-over';
+            
+            // Task checkmark icon
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 8;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            // Checkmark
+            ctx.beginPath();
+            ctx.moveTo(70, 128);
+            ctx.lineTo(110, 168);
+            ctx.lineTo(186, 92);
+            ctx.stroke();
+            
+            // Task lines
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(60, 60);
+            ctx.lineTo(196, 60);
+            ctx.moveTo(60, 196);
+            ctx.lineTo(140, 196);
+            ctx.stroke();
+        }
+        
+        function downloadIcon() {
+            const link = document.createElement('a');
+            link.download = 'icon-256x256.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        createIcon();
+    </script>
+</body>
+</html>

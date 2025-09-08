@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>PrimeTask - Productivity Tracker</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <h1><i class="fas fa-tasks"></i> PrimeTask</h1>
+        <div class="theme-controls">
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Task Input Section -->
+        <section class="task-input-section">
+            <div class="input-container">
+                <input type="text" id="taskInput" placeholder="Add a new task..." autocomplete="off" aria-label="Task input">
+                <datalist id="suggestions"></datalist>
+                
+                <div class="task-options">
+                    <select id="categorySelect" aria-label="Task category">
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Study">Study</option>
+                        <option value="Health">Health</option>
+                        <option value="Shopping">Shopping</option>
+                    </select>
+                    
+                    <select id="prioritySelect" aria-label="Task priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                    
+                    <input type="datetime-local" id="dueDateInput" aria-label="Due date">
+                </div>
+                
+                <button id="addTaskBtn" class="add-btn" aria-label="Add task">
+                    <i class="fas fa-plus"></i> Add Task
+                </button>
+            </div>
+        </section>
+
+        <!-- Controls Section -->
+        <section class="controls-section">
+            <div class="search-filter">
+                <input type="text" id="searchInput" placeholder="Search tasks..." aria-label="Search tasks">
+                
+                <div class="filter-controls">
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="all">All Tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    
+                    <select id="sortBy" aria-label="Sort tasks">
+                        <option value="created">Created Date</option>
+                        <option value="priority">Priority</option>
+                        <option value="dueDate">Due Date</option>
+                        <option value="category">Category</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="exportBtn" class="action-btn" aria-label="Export tasks">
+                    <i class="fas fa-download"></i> Export
+                </button>
+                <button id="importBtn" class="action-btn" aria-label="Import tasks">
+                    <i class="fas fa-upload"></i> Import
+                </button>
+                <input type="file" id="importFile" accept=".json,.csv" style="display: none;">
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard-section">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Total Tasks</h3>
+                    <span id="totalTasks">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <span id="completedTasks">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <span id="pendingTasks">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Time Tracked</h3>
+                    <span id="totalTime">0h 0m</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tasks Section -->
+        <section class="tasks-section">
+            <div class="tasks-container">
+                <div id="tasksList" class="tasks-list" role="list"></div>
+                <div id="emptyState" class="empty-state">
+                    <i class="fas fa-clipboard-list"></i>
+                    <p>No tasks yet. Add your first task above!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Suggestions Panel -->
+        <aside class="ai-panel">
+            <h3><i class="fas fa-lightbulb"></i> AI Suggestions</h3>
+            <div id="aiSuggestions" class="suggestions-list">
+                <p>Start adding tasks to get personalized suggestions!</p>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Task Edit Modal -->
+    <div id="editModal" class="modal" role="dialog" aria-labelledby="editModalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="editModalTitle">Edit Task</h2>
+                <button class="close-btn" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="editTaskTitle" placeholder="Task title">
+                <select id="editCategory">
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Study">Study</option>
+                    <option value="Health">Health</option>
+                    <option value="Shopping">Shopping</option>
+                </select>
+                <select id="editPriority">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+                <input type="datetime-local" id="editDueDate">
+            </div>
+            <div class="modal-footer">
+                <button id="saveEditBtn" class="save-btn">Save Changes</button>
+                <button id="cancelEditBtn" class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Permission Banner -->
+    <div id="notificationBanner" class="notification-banner" style="display: none;">
+        <p>Enable notifications to get reminders for your tasks!</p>
+        <button id="enableNotifications">Enable</button>
+        <button id="dismissBanner">Dismiss</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
