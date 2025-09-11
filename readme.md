@@ -6,7 +6,7 @@
 
 **Version 1.1.0 Beta** - A comprehensive productivity tracker with AI suggestions, time tracking, and cross-platform desktop support.
 
-## 🚀 Quick Download
+## 🚀 Quick Download(Installable files Releasing Soon..)
 
 ### Windows
 - **[Download PrimeTask Setup v1.1.0-beta.exe](https://github.com/royalvk0007/primetask/releases/latest/download/PrimeTask-Setup-1.1.0-beta.exe)** (Recommended)
