@@ -149,23 +149,3 @@ Export/Import buttons for data management.
 Notification setup area.
 
 ---
-
-✅ Write code with
-
-Proper comments explaining logic.
-
-Error handling for invalid input or failed API requests.
-
-Responsive design that works on mobile and desktop.
-
-Accessibility best practices (keyboard navigation, ARIA labels).
-
----
-
-Let me know if you want:
-
-1. The initial code template with basic structure and styling.
-
-2. Guidance on how to connect this app with OpenAI API securely.
-
-3. A list of libraries or tools that can help implement charts, notifications,
