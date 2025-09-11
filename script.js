@@ -43,6 +43,7 @@ class TaskManager {
         document.getElementById('themeToggle').addEventListener('click', () => this.toggleTheme());
 
         // Export/Import
+        document.getElementById('seedDemoBtn').addEventListener('click', () => this.seedDemoData());
         document.getElementById('exportBtn').addEventListener('click', () => this.exportTasks());
         document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
         document.getElementById('importFile').addEventListener('change', (e) => this.importTasks(e));
@@ -51,6 +52,10 @@ class TaskManager {
         document.querySelector('.close-btn').addEventListener('click', () => this.closeModal());
         document.getElementById('saveEditBtn').addEventListener('click', () => this.saveEdit());
         document.getElementById('cancelEditBtn').addEventListener('click', () => this.closeModal());
+        
+        // Confirmation Modal
+        document.getElementById('confirmYes').addEventListener('click', () => this.handleConfirm(true));
+        document.getElementById('confirmNo').addEventListener('click', () => this.handleConfirm(false));
 
         // Notifications
         document.getElementById('enableNotifications')?.addEventListener('click', () => this.requestNotificationPermission());
@@ -438,6 +443,84 @@ class TaskManager {
     }
 
     // Data Management
+    seedDemoData() {
+        if (this.tasks.length > 0 && !confirm('This will add demo tasks to your existing list. Continue?')) {
+            return;
+        }
+
+        const demoTasks = [
+            {
+                id: 'demo-1',
+                title: 'Review project proposal',
+                category: 'Work',
+                priority: 'High',
+                dueDate: new Date(Date.now() + 86400000).toISOString().slice(0, 16), // Tomorrow
+                completed: false,
+                createdAt: new Date().toISOString(),
+                timeSpent: 45
+            },
+            {
+                id: 'demo-2',
+                title: 'Morning workout routine',
+                category: 'Health',
+                priority: 'Medium',
+                dueDate: null,
+                completed: true,
+                createdAt: new Date(Date.now() - 86400000).toISOString(), // Yesterday
+                completedAt: new Date().toISOString(),
+                timeSpent: 30
+            },
+            {
+                id: 'demo-3',
+                title: 'Buy groceries for the week',
+                category: 'Shopping',
+                priority: 'Medium',
+                dueDate: new Date(Date.now() + 172800000).toISOString().slice(0, 16), // Day after tomorrow
+                completed: false,
+                createdAt: new Date().toISOString(),
+                timeSpent: 0
+            },
+            {
+                id: 'demo-4',
+                title: 'Study JavaScript fundamentals',
+                category: 'Study',
+                priority: 'High',
+                dueDate: null,
+                completed: false,
+                createdAt: new Date().toISOString(),
+                timeSpent: 120
+            },
+            {
+                id: 'demo-5',
+                title: 'Call dentist for appointment',
+                category: 'Personal',
+                priority: 'Low',
+                dueDate: new Date(Date.now() + 259200000).toISOString().slice(0, 16), // 3 days from now
+                completed: false,
+                createdAt: new Date().toISOString(),
+                timeSpent: 0
+            },
+            {
+                id: 'demo-6',
+                title: 'Complete quarterly report',
+                category: 'Work',
+                priority: 'High',
+                dueDate: new Date(Date.now() - 86400000).toISOString().slice(0, 16), // Yesterday (overdue)
+                completed: false,
+                createdAt: new Date(Date.now() - 172800000).toISOString(),
+                timeSpent: 90
+            }
+        ];
+
+        this.tasks = [...this.tasks, ...demoTasks];
+        this.saveTasks();
+        this.renderTasks();
+        this.updateStats();
+        this.generateAISuggestions();
+        
+        this.showNotification('Demo data added successfully!', 'success');
+    }
+
     exportTasks() {
         const dataStr = JSON.stringify(this.tasks, null, 2);
         const dataBlob = new Blob([dataStr], { type: 'application/json' });
@@ -640,6 +723,7 @@ class TaskManager {
             // Override export/import for native dialogs
             document.getElementById('exportBtn').onclick = () => this.exportTasksElectron();
             document.getElementById('importBtn').onclick = () => this.importTasksElectron();
+            // Keep demo data button as is for Electron
         }
     }
 

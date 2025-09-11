@@ -74,6 +74,9 @@
             </div>
             
             <div class="action-buttons">
+                <button id="seedDemoBtn" class="action-btn" aria-label="Add demo data">
+                    <i class="fas fa-magic"></i> Demo Data
+                </button>
                 <button id="exportBtn" class="action-btn" aria-label="Export tasks">
                     <i class="fas fa-download"></i> Export
                 </button>
@@ -152,6 +155,22 @@
             <div class="modal-footer">
                 <button id="saveEditBtn" class="save-btn">Save Changes</button>
                 <button id="cancelEditBtn" class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal" role="dialog" aria-labelledby="confirmModalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="confirmModalTitle">Confirm Action</h2>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmYes" class="save-btn">Yes</button>
+                <button id="confirmNo" class="cancel-btn">No</button>
             </div>
         </div>
     </div>
